@@ -1,118 +1,266 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1f44">
-<title>PESANEXA | Build Wealth. Build Wisdom.</title>
-<style>
-:root{--navy:#0b1f44;--navy2:#132e5d;--gold:#d6b76c;--cream:#f7f5ef;--ink:#172238;--muted:#667085;--white:#fff;--line:#e5e7eb;--green:#16794b;--red:#b42318}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f5f7fb;color:var(--ink);line-height:1.6}
-header{background:var(--navy);color:white;padding:16px 5%;position:sticky;top:0;z-index:10;box-shadow:0 3px 14px #07152d33}
-.nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:1.5px;font-size:1.25rem}.brand span{color:var(--gold)}nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:.92rem}nav a:hover{color:var(--gold)}
-button,select{font:inherit}.lang{background:white;color:var(--navy);border:0;border-radius:9px;padding:8px 10px;font-weight:700}
-.hero{background:linear-gradient(125deg,var(--navy),#173b70);color:white;padding:58px 5%}.hero-inner{max-width:1100px;margin:auto}.eyebrow{color:var(--gold);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:.78rem}.hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.12;max-width:750px;margin:12px 0}.hero p{max-width:650px;color:#e0e8f5}.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;border:0;border-radius:10px;padding:12px 18px;text-decoration:none;cursor:pointer}.btn.secondary{background:var(--navy);color:white}.wrap{max-width:1100px;margin:auto;padding:34px 5%}.section-title{color:var(--navy);margin:0 0 8px;font-size:1.8rem}.sub{color:var(--muted);margin-top:0}.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:22px}.pillar,.panel,.lesson-card{background:white;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 5px 18px #14213d08}.pillar h3{color:var(--navy);margin:0 0 5px}.pillar p{color:var(--muted);font-size:.92rem;margin:0}
-.learn-layout{display:grid;grid-template-columns:290px 1fr;gap:20px;align-items:start}.lesson-list{display:grid;gap:8px}.lesson-tab{width:100%;text-align:left;border:1px solid var(--line);background:white;padding:12px;border-radius:10px;cursor:pointer;color:var(--ink)}.lesson-tab.active{border-color:var(--gold);background:#fffaf0;box-shadow:inset 3px 0 var(--gold)}.lesson-tab small{display:block;color:var(--muted)}.lesson-content h3{color:var(--navy);margin-top:0}.lesson-content h4{color:var(--navy);margin-bottom:4px}.lesson-content p{margin-top:5px}.example{background:#f2f6fc;border-left:4px solid var(--gold);padding:13px;border-radius:8px;margin:15px 0}.exercise{background:#fffaf0;border:1px solid #f0dfb4;padding:13px;border-radius:9px;margin:14px 0}.quiz-question{border-top:1px solid var(--line);padding:14px 0}.quiz-question label{display:block;margin:7px 0;cursor:pointer}.feedback{font-weight:700;margin-top:8px}.correct{color:var(--green)}.incorrect{color:var(--red)}.progress-track{height:10px;background:#e8ebf1;border-radius:20px;overflow:hidden;margin:9px 0}.progress-fill{height:100%;width:0;background:var(--gold);transition:width .2s}.meta{font-size:.85rem;color:var(--muted)}.calculator{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.calculator label{font-weight:700;font-size:.9rem}.calculator input{display:block;width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;margin-top:5px}.result{background:#f2f6fc;padding:14px;border-radius:10px;margin-top:15px;font-weight:700}.notice{font-size:.86rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:18px}footer{background:var(--navy);color:#dbe4f2;padding:25px 5%;text-align:center;margin-top:30px}footer strong{color:var(--gold)}
-@media(max-width:760px){.learn-layout{grid-template-columns:1fr}.lesson-list{grid-template-columns:1fr 1fr}.lesson-tab{font-size:.88rem}nav{gap:10px}.hero{padding-top:42px}}
-@media(max-width:420px){.lesson-list{grid-template-columns:1fr}.wrap{padding-top:26px}}
-</style>
-</head>
-<body>
-<header><div class="nav">
-  <div class="brand">PESA<span>NEXA</span></div>
-  <nav><a href="#home" data-en="Home" data-sw="Mwanzo">Home</a><a href="#learn" data-en="Learn" data-sw="Jifunze">Learn</a><a href="#save" data-en="Budget tool" data-sw="Zana ya bajeti">Budget tool</a></nav>
-  <select class="lang" id="language" aria-label="Choose language"><option value="en">English</option><option value="sw">Kiswahili</option></select>
-</div></header>
-<section class="hero" id="home"><div class="hero-inner">
-  <div class="eyebrow">Build Wealth. Build Wisdom.</div>
-  <h1 data-en="Your journey to financial confidence starts here." data-sw="Safari yako ya kujiamini kifedha inaanza hapa.">Your journey to financial confidence starts here.</h1>
-  <p data-en="Practical financial education and simple tools designed to help young people make informed money decisions." data-sw="Elimu ya vitendo ya fedha na zana rahisi zilizoundwa kuwasaidia vijana kufanya maamuzi sahihi kuhusu fedha.">Practical financial education and simple tools designed to help young people make informed money decisions.</p>
-  <a class="btn" href="#learn" data-en="Start learning" data-sw="Anza kujifunza">Start learning</a>
-</div></section>
-<main>
-<section class="wrap"><h2 class="section-title" data-en="The PESANEXA approach" data-sw="Mbinu ya PESANEXA">The PESANEXA approach</h2><p class="sub" data-en="Learn useful skills, discover opportunities and build healthy financial habits." data-sw="Jifunze ujuzi muhimu, gundua fursa na jenga tabia bora za kifedha.">Learn useful skills, discover opportunities and build healthy financial habits.</p>
-<div class="pillars">
- <article class="pillar"><h3>PESANEXA LEARN</h3><p data-en="Build financial knowledge step by step." data-sw="Jenga maarifa ya fedha hatua kwa hatua.">Build financial knowledge step by step.</p></article>
- <article class="pillar"><h3>PESANEXA EARN</h3><p data-en="Explore work, skills and entrepreneurship opportunities." data-sw="Gundua fursa za kazi, ujuzi na ujasiriamali.">Explore work, skills and entrepreneurship opportunities.</p></article>
- <article class="pillar"><h3>PESANEXA SAVE</h3><p data-en="Plan spending and work towards savings goals." data-sw="Panga matumizi na fikia malengo ya akiba.">Plan spending and work towards savings goals.</p></article>
- <article class="pillar"><h3>PESANEXA INVEST</h3><p data-en="Understand investing, risk and long-term thinking." data-sw="Elewa uwekezaji, hatari na mipango ya muda mrefu.">Understand investing, risk and long-term thinking.</p></article>
-</div></section>
-<section class="wrap" id="learn">
-<h2 class="section-title">PESANEXA LEARN</h2><p class="sub" data-en="A free beginner course in personal finance. Complete each lesson, test your understanding and track your progress on this device." data-sw="Kozi ya bure ya mwanzo kuhusu fedha binafsi. Kamilisha kila somo, pima uelewa wako na fuatilia maendeleo yako kwenye kifaa hiki.">A free beginner course in personal finance. Complete each lesson, test your understanding and track your progress on this device.</p>
-<div class="panel" style="margin-bottom:18px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong data-en="Your learning progress" data-sw="Maendeleo yako ya kujifunza">Your learning progress</strong><span id="progressText" class="meta">0 of 7 lessons completed</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><span class="meta" data-en="Progress is saved locally in this browser. It is not linked to an account." data-sw="Maendeleo yanahifadhiwa kwenye kivinjari hiki pekee. Hayajaunganishwa na akaunti.">Progress is saved locally in this browser. It is not linked to an account.</span></div>
-<div class="learn-layout"><aside class="lesson-list" id="lessonList"></aside><article class="panel lesson-content" id="lessonContent" aria-live="polite"></article></div>
-<div class="panel" style="margin-top:20px" id="finalAssessment">
-<h3 data-en="Final assessment" data-sw="Tathmini ya mwisho">Final assessment</h3>
-<p data-en="Complete all seven lessons before taking this short assessment." data-sw="Kamilisha masomo yote saba kabla ya kufanya tathmini hii fupi.">Complete all seven lessons before taking this short assessment.</p>
-<div id="finalQuestions"></div><button class="btn" id="finalSubmit" type="button" data-en="Submit final assessment" data-sw="Wasilisha tathmini ya mwisho">Submit final assessment</button><div id="finalResult" class="feedback" aria-live="polite"></div>
-<div class="notice" data-en="A completion message is provided for learning motivation. It is not an accredited qualification or professional certification." data-sw="Ujumbe wa kukamilisha kozi umetolewa kwa ajili ya motisha ya kujifunza. Si cheti cha kitaaluma kilichoidhinishwa.">A completion message is provided for learning motivation. It is not an accredited qualification or professional certification.</div>
-</div>
-</section>
-<section class="wrap" id="save"><h2 class="section-title" data-en="Monthly budget calculator" data-sw="Kikokotoo cha bajeti ya mwezi">Monthly budget calculator</h2><p class="sub" data-en="Try a simple plan using Tanzanian shillings. Your figures stay in this browser and are not sent to PESANEXA." data-sw="Jaribu mpango rahisi kwa kutumia shilingi za Tanzania. Taarifa zako zinabaki kwenye kivinjari hiki na hazitumwi PESANEXA.">Try a simple plan using Tanzanian shillings. Your figures stay in this browser and are not sent to PESANEXA.</p>
-<div class="panel"><div class="calculator">
-<label data-en="Monthly income (TSh)" data-sw="Mapato ya mwezi (TSh)">Monthly income (TSh)<input id="income" type="number" min="0" placeholder="e.g. 300000"></label>
-<label data-en="Food (TSh)" data-sw="Chakula (TSh)">Food (TSh)<input class="expense" type="number" min="0" placeholder="e.g. 90000"></label>
-<label data-en="Rent (TSh)" data-sw="Kodi (TSh)">Rent (TSh)<input class="expense" type="number" min="0" placeholder="e.g. 80000"></label>
-<label data-en="Transport (TSh)" data-sw="Usafiri (TSh)">Transport (TSh)<input class="expense" type="number" min="0" placeholder="e.g. 30000"></label>
-<label data-en="Other expenses (TSh)" data-sw="Matumizi mengine (TSh)">Other expenses (TSh)<input class="expense" type="number" min="0" placeholder="e.g. 40000"></label>
-</div><button class="btn" id="calculate" type="button" style="margin-top:14px" data-en="Calculate budget" data-sw="Hesabu bajeti">Calculate budget</button><div class="result" id="budgetResult" aria-live="polite" data-en="Enter your figures and calculate." data-sw="Weka kiasi chako kisha hesabu.">Enter your figures and calculate.</div></div>
-</section>
-</main>
-<footer><strong>PESANEXA</strong><br>Build Wealth. Build Wisdom.<br><small>Financial education only. Learn carefully, compare sources and understand risk.</small></footer>
-<script>
-const lessons = [
-{title:["1. Understanding money","1. Kuelewa fedha"],goal:["Understand what money does and why planning matters.","Elewa kazi ya fedha na umuhimu wa kupanga."],sections:[
-["What is money?","Money is a tool people use to exchange goods and services, measure value and store purchasing power. Money can come from wages, business, allowances, gifts or other lawful sources.","Fedha ni chombo kinachotumika kubadilishana bidhaa na huduma, kupima thamani na kuhifadhi uwezo wa kununua. Fedha zinaweza kutoka kwenye mshahara, biashara, posho, zawadi au vyanzo vingine halali."],
-["Needs and wants","A need is something essential, such as basic food, safe shelter or necessary transport. A want is something desirable but not essential. The difference depends on your circumstances.","Hitaji ni jambo la msingi kama chakula, makazi salama au usafiri wa lazima. Tamaa ni kitu unachopenda lakini si cha lazima. Tofauti hutegemea hali yako."]
-],example:["If you receive TSh 100,000, first plan for essential food, transport and bills before spending on entertainment.","Ukipokea TSh 100,000, panga kwanza chakula, usafiri na bili muhimu kabla ya kutumia fedha kwa burudani."],exercise:["Write down five things you spend money on. Mark each as a need or a want.","Andika vitu vitano unavyotumia fedha. Weka alama ya hitaji au tamaa kwa kila kimoja."],quiz:{q:["Which is the best first step when you receive money?","Hatua gani ni bora kuchukua kwanza unapopokea fedha?"],opts:[["Spend immediately","Tumia mara moja"],["Make a plan for needs and goals","Panga mahitaji na malengo"],["Borrow more money","Kopa fedha zaidi"]],a:1,why:["Planning helps you direct money towards priorities.","Kupanga hukusaidia kuelekeza fedha kwenye vipaumbele."]}},
-{title:["2. Income and expenses","2. Mapato na matumizi"],goal:["Identify money coming in and money going out.","Tambua fedha zinazoingia na zinazotoka."],sections:[
-["Income","Income is money you receive, for example wages, business profit, a scholarship allowance or payment for freelance work. Record income when you actually receive it.","Mapato ni fedha unazopokea, kwa mfano mshahara, faida ya biashara, posho ya ufadhili au malipo ya kazi huru. Rekodi mapato unapoyapokea."],
-["Expenses","Expenses are payments you make. Fixed expenses are fairly predictable, such as rent. Variable expenses change, such as food, transport or airtime. Track small expenses too.","Matumizi ni malipo unayofanya. Matumizi yasiyobadilika sana ni kama kodi. Matumizi yanayobadilika ni kama chakula, usafiri au vocha. Fuatilia hata matumizi madogo."]
-],example:["Income: TSh 250,000. Expenses: TSh 70,000 rent + 80,000 food + 30,000 transport + 20,000 other = TSh 200,000. Balance = TSh 50,000.","Mapato: TSh 250,000. Matumizi: kodi 70,000 + chakula 80,000 + usafiri 30,000 + mengine 20,000 = TSh 200,000. Salio = TSh 50,000."],exercise:["For seven days, write every amount you receive and spend. Add the totals.","Kwa siku saba, andika kila kiasi unachopokea na kutumia. Jumlisha jumla."],quiz:{q:["What is an expense?","Matumizi ni nini?"],opts:[["Money received","Fedha unazopokea"],["Money paid out","Fedha unazolipa"],["A savings goal","Lengo la akiba"]],a:1,why:["An expense is money you pay for goods, services or obligations.","Matumizi ni fedha unazolipa kwa bidhaa, huduma au wajibu."]}},
-{title:["3. Creating a budget","3. Kutengeneza bajeti"],goal:["Create a realistic plan for income and spending.","Tengeneza mpango halisi wa mapato na matumizi."],sections:[
-["What is a budget?","A budget is a plan for how you will use your money over a period, often a week or month. Start with income you can reasonably expect, list essential costs, then plan savings and flexible spending.","Bajeti ni mpango wa jinsi utakavyotumia fedha kwa kipindi fulani, mara nyingi wiki au mwezi. Anza na mapato unayotarajia kwa uhalisia, orodhesha gharama muhimu, kisha panga akiba na matumizi mengine."],
-["Make it realistic","Use your actual spending records. Give priority to essentials and obligations. If planned expenses are higher than income, adjust the plan before spending.","Tumia rekodi zako halisi za matumizi. Tanguliza mahitaji na wajibu. Ikiwa matumizi yaliyopangwa yanazidi mapato, rekebisha mpango kabla ya kutumia."]
-],example:["With TSh 300,000 income, you might plan TSh 180,000 for essentials, TSh 30,000 for savings, TSh 60,000 for transport/study and TSh 30,000 flexible spending. Adapt the amounts to your situation.","Kwa mapato ya TSh 300,000, unaweza kupanga TSh 180,000 kwa mahitaji, TSh 30,000 akiba, TSh 60,000 usafiri/masomo na TSh 30,000 matumizi mengine. Rekebisha kiasi kulingana na hali yako."],exercise:["Make a one-month budget using your own expected income. Check that planned spending does not exceed income.","Tengeneza bajeti ya mwezi mmoja kwa kutumia mapato yako unayotarajia. Hakikisha matumizi hayazidi mapato."],quiz:{q:["A useful budget should be based on…","Bajeti nzuri inapaswa kutegemea…"],opts:[["Your actual income and costs","Mapato na gharama zako halisi"],["Someone else's lifestyle","Maisha ya mtu mwingine"],["Only your wishes","Matamanio yako pekee"]],a:0,why:["A realistic budget reflects your own circumstances.","Bajeti halisi huakisi hali yako mwenyewe."]}},
-{title:["4. Saving and emergency funds","4. Kuweka akiba na mfuko wa dharura"],goal:["Understand saving and how to build a small emergency reserve.","Elewa akiba na jinsi ya kujenga kiasi cha dharura."],sections:[
-["Why save?","Saving means setting aside part of money for a future goal instead of spending it now. Goals may include school costs, equipment, rent or emergencies. Give each goal a target and time frame.","Kuweka akiba ni kutenga sehemu ya fedha kwa lengo la baadaye badala ya kuzitumia sasa. Malengo yanaweza kuwa gharama za masomo, vifaa, kodi au dharura. Weka kiasi na muda wa lengo."],
-["Start small and consistently","Choose an amount you can maintain, even if it is small. Keep emergency savings accessible and separate from everyday spending where practical. An emergency fund is for unexpected necessary costs.","Anza na kiasi unachoweza kuendelea nacho, hata kama ni kidogo. Ikiwezekana, tenga akiba ya dharura na fedha za matumizi ya kila siku. Mfuko wa dharura ni kwa gharama muhimu zisizotarajiwa."]
-],example:["Saving TSh 5,000 each week for 12 weeks gives TSh 60,000 before any fees or interest.","Kuweka TSh 5,000 kila wiki kwa wiki 12 kunatoa TSh 60,000 kabla ya ada au riba yoyote."],exercise:["Choose one savings goal. Write its target, deadline and a weekly amount you can realistically set aside.","Chagua lengo moja la akiba. Andika kiasi unacholenga, tarehe ya mwisho na kiasi cha kila wiki unachoweza kutenga."],quiz:{q:["What is an emergency fund for?","Mfuko wa dharura ni kwa ajili ya nini?"],opts:[["Unplanned necessary costs","Gharama muhimu zisizotarajiwa"],["Luxury shopping","Ununuzi wa anasa"],["Daily entertainment only","Burudani za kila siku pekee"]],a:0,why:["It helps meet unexpected essential costs without immediately relying on debt.","Husaidia kulipia gharama muhimu zisizotarajiwa bila kutegemea deni mara moja."]}},
-{title:["5. Understanding debt","5. Kuelewa madeni"],goal:["Recognise borrowing costs and make careful borrowing decisions.","Tambua gharama za kukopa na fanya maamuzi makini."],sections:[
-["Debt and interest","Debt is money you owe. A lender may charge interest and fees. Before borrowing, understand the total amount to repay, the due dates, penalties and what happens if you miss a payment.","Deni ni fedha unazodaiwa. Mkopeshaji anaweza kutoza riba na ada. Kabla ya kukopa, elewa jumla ya fedha utakazolipa, tarehe za malipo, adhabu na kinachotokea ukichelewa."],
-["Borrow carefully","Borrow only when you understand the terms and have a realistic repayment plan. Compare regulated providers and avoid lenders who hide costs or pressure you. Do not borrow to invest in a promise of guaranteed profit.","Kopa tu pale unapoelewa masharti na una mpango halisi wa kulipa. Linganisha watoa huduma wanaosimamiwa na epuka wakopeshaji wanaoficha gharama au kukushinikiza. Usikope kuwekeza kwenye ahadi ya faida ya uhakika."]
-],example:["If you borrow TSh 100,000, do not assume you will repay only TSh 100,000. Ask for the full repayment amount, including interest and all fees, in writing.","Ukikopa TSh 100,000, usidhani utarudisha TSh 100,000 pekee. Omba jumla ya marejesho, ikijumuisha riba na ada zote, kwa maandishi."],exercise:["Before accepting any loan, write down the amount received, total repayment, fees, due dates and late-payment consequences.","Kabla ya kukubali mkopo, andika kiasi unachopokea, jumla ya marejesho, ada, tarehe za malipo na madhara ya kuchelewa."],quiz:{q:["What should you check before taking a loan?","Unapaswa kuangalia nini kabla ya kuchukua mkopo?"],opts:[["Only the amount offered","Kiasi kinachotolewa pekee"],["Total repayment and terms","Jumla ya marejesho na masharti"],["Whether the lender promises wealth","Kama mkopeshaji anaahidi utajiri"]],a:1,why:["The full cost and repayment conditions determine whether a loan is manageable.","Gharama yote na masharti ya marejesho huonyesha kama mkopo unaweza kumudu."]}},
-{title:["6. Introduction to investing","6. Utangulizi wa uwekezaji"],goal:["Understand basic investment ideas and the relationship between risk and return.","Elewa misingi ya uwekezaji na uhusiano wa hatari na faida."],sections:[
-["Saving is not the same as investing","Saving usually focuses on keeping money available and relatively stable. Investing means putting money into an asset with the aim of possible future growth or income. Investments can lose value.","Akiba kwa kawaida hulenga kuhifadhi fedha zipatikane na ziwe tulivu. Uwekezaji ni kuweka fedha kwenye mali kwa lengo la ukuaji au mapato ya baadaye. Uwekezaji unaweza kupoteza thamani."],
-["Risk, return and time","Higher potential returns often come with higher risk. Learn about the asset, fees, liquidity, time horizon and whether the provider is authorised. Diversification can reduce concentration risk but cannot remove all risk.","Faida inayoweza kuwa kubwa mara nyingi huambatana na hatari kubwa. Jifunze kuhusu mali, ada, urahisi wa kuuza, muda na kama mtoa huduma ameidhinishwa. Kugawa uwekezaji kunaweza kupunguza hatari ya kuweka kila kitu sehemu moja lakini hakuondoi hatari zote."]
-],example:["A share represents ownership in a company. Its price can rise or fall, and dividends are not guaranteed. Never invest money needed for immediate essentials.","Hisa inawakilisha umiliki katika kampuni. Bei yake inaweza kupanda au kushuka, na gawio halijahakikishwa. Usiwekeze fedha unazohitaji kwa mahitaji ya karibu."],exercise:["Choose one investment type to research. Write how it works, possible risks, fees and how to verify the provider through an official regulator.","Chagua aina moja ya uwekezaji utafiti. Andika jinsi inavyofanya kazi, hatari, ada na jinsi ya kuthibitisha mtoa huduma kupitia mamlaka rasmi."],quiz:{q:["Which statement about investing is correct?","Kauli ipi kuhusu uwekezaji ni sahihi?"],opts:[["Returns are always guaranteed","Faida huhakikishwa kila wakati"],["Investments can rise or fall in value","Thamani ya uwekezaji inaweza kupanda au kushuka"],["Risk does not matter","Hatari haina umuhimu"]],a:1,why:["Investment values can change and losses are possible.","Thamani ya uwekezaji inaweza kubadilika na hasara inawezekana."]}},
-{title:["7. Avoiding financial scams","7. Kuepuka utapeli wa kifedha"],goal:["Spot common warning signs and protect personal information.","Tambua dalili za utapeli na linda taarifa binafsi."],sections:[
-["Warning signs","Be cautious of guaranteed high returns, pressure to act quickly, secret systems, unclear business models, requests to recruit friends, and demands for upfront fees to unlock a job or prize.","Kuwa mwangalifu na ahadi za faida kubwa ya uhakika, shinikizo la kuchukua hatua haraka, mifumo ya siri, biashara isiyoeleweka, kuombwa kuleta marafiki na ada ya awali ili kupata kazi au zawadi."],
-["Protect yourself","Verify organisations through official channels. Do not share passwords, one-time codes or PINs. Do not send money because of a threatening message. Keep evidence and contact your bank or relevant authorities if you suspect fraud.","Thibitisha taasisi kupitia njia rasmi. Usishiriki nywila, misimbo ya mara moja au PIN. Usitume fedha kwa sababu ya ujumbe wa vitisho. Hifadhi ushahidi na wasiliana na benki au mamlaka husika ukishuku utapeli."]
-],example:["A message says: “Pay TSh 20,000 today and receive TSh 500,000 tomorrow with no risk.” Treat the guaranteed return and urgent payment demand as major warning signs.","Ujumbe unasema: “Lipa TSh 20,000 leo upokee TSh 500,000 kesho bila hatari.” Ahadi ya faida ya uhakika na shinikizo la kulipa haraka ni dalili kubwa za hatari."],exercise:["Think of an opportunity you have seen. Verify the organisation, check whether fees are required, and look for independent official information before sharing data or money.","Fikiria fursa uliyoiona. Thibitisha taasisi, angalia kama ada zinahitajika na tafuta taarifa huru rasmi kabla ya kutoa taarifa au fedha."],quiz:{q:["Which is a major scam warning sign?","Ni dalili ipi kubwa ya utapeli?"],opts:[["Clear written terms","Masharti yaliyoandikwa wazi"],["Guaranteed huge returns with urgent payment","Faida kubwa ya uhakika pamoja na malipo ya haraka"],["Time to verify independently","Muda wa kuthibitisha kwa kujitegemea"]],a:1,why:["Guaranteed high returns and pressure to pay quickly are serious warning signs.","Ahadi ya faida kubwa ya uhakika na shinikizo la kulipa haraka ni dalili hatari."]}}
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<meta name="theme-color" content="#0b1f44">  
+<title>PESANEXA | Build Wealth. Build Wisdom.</title>  
+<style>  
+:root{--navy:#0b1f44;--navy2:#132e5d;--gold:#d6b76c;--cream:#f7f5ef;--ink:#172238;--muted:#667085;--white:#fff;--line:#e5e7eb;--green:#16794b;--red:#b42318}  
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f5f7fb;color:var(--ink);line-height:1.6}  
+header{background:var(--navy);color:white;padding:16px 5%;position:sticky;top:0;z-index:10;box-shadow:0 3px 14px #07152d33}  
+.nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:1.5px;font-size:1.25rem}.brand span{color:var(--gold)}nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap}nav a{color:white;text-decoration:none;font-size:.92rem}nav a:hover{color:var(--gold)}  
+button,select{font:inherit}.lang{background:white;color:var(--navy);border:0;border-radius:9px;padding:8px 10px;font-weight:700}  
+.hero{background:linear-gradient(125deg,var(--navy),#173b70);color:white;padding:58px 5%}.hero-inner{max-width:1100px;margin:auto}.eyebrow{color:var(--gold);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:.78rem}.hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.12;max-width:750px;margin:12px 0}.hero p{max-width:650px;color:#e0e8f5}.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:800;border:0;border-radius:10px;padding:12px 18px;text-decoration:none;cursor:pointer}.btn.secondary{background:var(--navy);color:white}.wrap{max-width:1100px;margin:auto;padding:34px 5%}.section-title{color:var(--navy);margin:0 0 8px;font-size:1.8rem}.sub{color:var(--muted);margin-top:0}.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:22px}.pillar,.panel,.lesson-card{background:white;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 5px 18px #14213d08}  
+.pillar h3{color:var(--navy);margin:0 0 5px}.pillar p{color:var(--muted);font-size:.92rem;margin:0}  
+.learn-layout{display:grid;grid-template-columns:290px 1fr;gap:20px;align-items:start}.lesson-list{display:grid;gap:8px}.lesson-tab{width:100%;text-align:left;border:1px solid var(--line);background:white;padding:12px;border-radius:10px;cursor:pointer;color:var(--ink)}.lesson-tab.active{border-color:var(--gold);background:#fffaf0;box-shadow:inset 3px 0 var(--gold)}.lesson-tab small{display:block;color:var(--muted)}.lesson-content h3{color:var(--navy);margin-top:0}.lesson-content h4{color:var(--navy);margin-bottom:4px}.lesson-content p{margin-top:5px}.example{background:#f2f6fc;border-left:4px solid var(--gold);padding:13px;border-radius:8px;margin:15px 0}.exercise{background:#fffaf0;border:1px solid #f0dfb4;padding:13px;border-radius:9px;margin:14px 0}.quiz-question{border-top:1px solid var(--line);padding:14px 0}.quiz-question label{display:block;margin:7px 0;cursor:pointer}.feedback{font-weight:700;margin-top:8px}.correct{color:var(--green)}.incorrect{color:var(--red)}.progress-track{height:10px;background:#e8ebf1;border-radius:20px;overflow:hidden;margin:9px 0}.progress-fill{height:100%;width:0;background:var(--gold);transition:width .2s}.meta{font-size:.85rem;color:var(--muted)}.calculator{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.calculator label{font-weight:700;font-size:.9rem}.calculator input{display:block;width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;margin-top:5px}.result{background:#f2f6fc;padding:14px;border-radius:10px;margin-top:15px;font-weight:700}.notice{font-size:.86rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:18px}  
+.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:14px 0}.stat{background:#f2f6fc;border:1px solid var(--line);border-radius:12px;padding:14px}.stat strong{display:block;color:var(--navy);font-size:1.5rem}.achievement-list{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.achievement{border:1px solid var(--line);border-radius:999px;padding:7px 11px;background:#fff;font-size:.88rem}.achievement.earned{background:#fffaf0;border-color:var(--gold);font-weight:700}.question-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;margin:12px 0}.question-card h4{margin:0 0 10px;color:var(--navy)}.question-card label{display:block;margin:9px 0;cursor:pointer}  
+footer{background:var(--navy);color:#dbe4f2;padding:25px 5%;text-align:center;margin-top:30px}footer strong{color:var(--gold)}  
+@media(max-width:760px){.learn-layout{grid-template-columns:1fr}.lesson-list{grid-template-columns:1fr 1fr}.lesson-tab{font-size:.88rem}nav{gap:10px}.hero{padding-top:42px}}  
+@media(max-width:420px){.lesson-list{grid-template-columns:1fr}.wrap{padding-top:26px}}  
+</style>  
+</head>  
+<body>  
+<header><div class="nav">  
+  <div class="brand">PESA<span>NEXA</span></div>  
+  <nav><a href="#home" data-en="Home" data-sw="Mwanzo">Home</a><a href="#learn" data-en="Learn" data-sw="Jifunze">Learn</a><a href="#save" data-en="Budget tool" data-sw="Zana ya bajeti">Budget tool</a></nav>  
+  <select class="lang" id="language" aria-label="Choose language"><option value="en">English</option><option value="sw">Kiswahili</option></select>  
+</div></header>  
+<section class="hero" id="home"><div class="hero-inner">  
+  <div class="eyebrow">Build Wealth. Build Wisdom.</div>  
+  <h1 data-en="Your journey to financial confidence starts here." data-sw="Safari yako ya kujiamini kifedha inaanza hapa.">Your journey to financial confidence starts here.</h1>  
+  <p data-en="Practical financial education and simple tools designed to help young people make informed money decisions." data-sw="Elimu ya vitendo ya fedha na zana rahisi zilizoundwa kuwasaidia vijana kufanya maamuzi sahihi kuhusu fedha.">Practical financial education and simple tools designed to help young people make informed money decisions.</p>  
+  <a class="btn" href="#learn" data-en="Start learning" data-sw="Anza kujifunza">Start learning</a>  
+</div></section>  
+<main>  
+<section class="wrap"><h2 class="section-title" data-en="The PESANEXA approach" data-sw="Mbinu ya PESANEXA">The PESANEXA approach</h2><p class="sub" data-en="Learn useful skills, discover opportunities and build healthy financial habits." data-sw="Jifunze ujuzi muhimu, gundua fursa na jenga tabia bora za kifedha.">Learn useful skills, discover opportunities and build healthy financial habits.</p>  
+<div class="pillars">  
+ <article class="pillar"><h3>PESANEXA LEARN</h3><p data-en="Build financial knowledge step by step." data-sw="Jenga maarifa ya fedha hatua kwa hatua.">Build financial knowledge step by step.</p></article>  
+ <article class="pillar"><h3>PESANEXA EARN</h3><p data-en="Explore work, skills and entrepreneurship opportunities." data-sw="Gundua fursa za kazi, ujuzi na ujasiriamali.">Explore work, skills and entrepreneurship opportunities.</p></article>  
+ <article class="pillar"><h3>PESANEXA SAVE</h3><p data-en="Plan spending and work towards savings goals." data-sw="Panga matumizi na fikia malengo ya akiba.">Plan spending and work towards savings goals.</p></article>  
+ <article class="pillar"><h3>PESANEXA INVEST</h3><p data-en="Understand investing, risk and long-term thinking." data-sw="Elewa uwekezaji, hatari na mipango ya muda mrefu.">Understand investing, risk and long-term thinking.</p></article>  
+</div></section>  
+<section class="wrap" id="learn">  
+<h2 class="section-title">PESANEXA LEARN</h2><p class="sub" data-en="A free beginner course in personal finance. Complete each lesson, test your understanding and track your progress on this device." data-sw="Kozi ya bure ya mwanzo kuhusu fedha binafsi. Kamilisha kila somo, pima uelewa wako na fuatilia maendeleo yako kwenye kifaa hiki.">A free beginner course in personal finance. Complete each lesson, test your understanding and track your progress on this device.</p>  
+<div class="panel" style="margin-bottom:18px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong data-en="Your learning progress" data-sw="Maendeleo yako ya kujifunza">Your learning progress</strong><span id="progressText" class="meta">0 of 7 lessons completed</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><span class="meta" data-en="Progress is saved locally in this browser. It is not linked to an account." data-sw="Maendeleo yanahifadhiwa kwenye kivinjari hiki pekee. Hayajaunganishwa na akaunti.">Progress is saved locally in this browser. It is not linked to an account.</span></div>  
+<div id="learnerDashboard" class="panel" style="margin-bottom:18px" aria-live="polite"></div>  
+<div class="learn-layout"><aside class="lesson-list" id="lessonList"></aside><article class="panel lesson-content" id="lessonContent" aria-live="polite"></article></div>  
+<div class="panel" style="margin-top:20px" id="finalAssessment">  
+<h3 data-en="Final assessment" data-sw="Tathmini ya mwisho">Final assessment</h3>  
+<p data-en="Complete all seven lessons before taking this assessment." data-sw="Kamilisha masomo yote saba kabla ya kufanya tathmini hii.">Complete all seven lessons before taking this assessment.</p>  
+<div id="finalQuiz"></div>  
+<div class="notice" data-en="A completion message is provided for learning motivation. It is not an accredited qualification or professional certification." data-sw="Ujumbe wa kukamilisha kozi umetolewa kwa ajili ya motisha ya kujifunza. Si cheti cha kitaaluma kilichoidhinishwa.">A completion message is provided for learning motivation. It is not an accredited qualification or professional certification.</div>  
+</div>  
+</section>  
+<section class="wrap" id="save"><h2 class="section-title" data-en="Monthly budget calculator" data-sw="Kikokotoo cha bajeti ya mwezi">Monthly budget calculator</h2><p class="sub" data-en="Try a simple plan using Tanzanian shillings. Your figures stay in this browser and are not sent to PESANEXA." data-sw="Jaribu mpango rahisi kwa kutumia shilingi za Tanzania. Taarifa zako zinabaki kwenye kivinjari hiki na hazitumwi PESANEXA.">Try a simple plan using Tanzanian shillings. Your figures stay in this browser and are not sent to PESANEXA.</p>  
+<div class="panel"><div class="calculator">  
+<label data-en="Monthly income (TSh)" data-sw="Mapato ya mwezi (TSh)">Monthly income (TSh)<input id="income" type="number" min="0" placeholder="e.g. 300000"></label>  
+<label data-en="Food (TSh)" data-sw="Chakula (TSh)">Food (TSh)<input class="expense" type="number" min="0" placeholder="e.g. 90000"></label>  
+<label data-en="Rent (TSh)" data-sw="Kodi (TSh)">Rent (TSh)<input class="expense" type="number" min="0" placeholder="e.g. 80000"></label>  
+<label data-en="Transport (TSh)" data-sw="Usafiri (TSh)">Transport (TSh)<input class="expense" type="number" min="0" placeholder="e.g. 30000"></label>  
+<label data-en="Other expenses (TSh)" data-sw="Matumizi mengine (TSh)">Other expenses (TSh)<input class="expense" type="number" min="0" placeholder="e.g. 40000"></label>  
+</div><button class="btn" id="calculate" type="button" style="margin-top:14px" data-en="Calculate budget" data-sw="Hesabu bajeti">Calculate budget</button><div class="result" id="budgetResult" aria-live="polite" data-en="Enter your figures and calculate." data-sw="Weka kiasi chako kisha hesabu.">Enter your figures and calculate.</div></div>  
+</section>  
+</main>  
+<footer><strong>PESANEXA</strong><br>Build Wealth. Build Wisdom.<br><small>Financial education only. Learn carefully, compare sources and understand risk.</small></footer>  
+<script>  
+const lessons = [  
+{title:["1. Understanding money","1. Kuelewa fedha"],goal:["Understand what money does and why planning matters.","Elewa kazi ya fedha na umuhimu wa kupanga."],sections:[  
+["What is money?","Money is a tool people use to exchange goods and services, measure value and store purchasing power. Money can come from wages, business, allowances, gifts or other lawful sources.","Fedha ni chombo kinachotumika kubadilishana bidhaa na huduma, kupima thamani na kuhifadhi uwezo wa kununua. Fedha zinaweza kutoka kwenye mshahara, biashara, posho, zawadi au vyanzo vingine halali."],  
+["Needs and wants","A need is something essential, such as basic food, safe shelter or necessary transport. A want is something desirable but not essential. The difference depends on your circumstances.","Hitaji ni jambo la msingi kama chakula, makazi salama au usafiri wa lazima. Tamaa ni kitu unachopenda lakini si cha lazima. Tofauti hutegemea hali yako."]  
+],example:["If you receive TSh 100,000, first plan for essential food, transport and bills before spending on entertainment.","Ukipokea TSh 100,000, panga kwanza chakula, usafiri na bili muhimu kabla ya kutumia fedha kwa burudani."],exercise:["Write down five things you spend money on. Mark each as a need or a want.","Andika vitu vitano unavyotumia fedha. Weka alama ya hitaji au tamaa kwa kila kimoja."],quiz:{q:["Which is the best first step when you receive money?","Hatua gani ni bora kuchukua kwanza unapopokea fedha?"],opts:[["Spend immediately","Tumia mara moja"],["Make a plan for needs and goals","Panga mahitaji na malengo"],["Borrow more money","Kopa fedha zaidi"]],a:1,why:["Planning helps you direct money towards priorities.","Kupanga hukusaidia kuelekeza fedha kwenye vipaumbele."]}},  
+{title:["2. Income and expenses","2. Mapato na matumizi"],goal:["Identify money coming in and money going out.","Tambua fedha zinazoingia na zinazotoka."],sections:[  
+["Income","Income is money you receive, for example wages, business profit, a scholarship allowance or payment for freelance work. Record income when you actually receive it.","Mapato ni fedha unazopokea, kwa mfano mshahara, faida ya biashara, posho ya ufadhili au malipo ya kazi huru. Rekodi mapato unapoyapokea."],  
+["Expenses","Expenses are payments you make. Fixed expenses are fairly predictable, such as rent. Variable expenses change, such as food, transport or airtime. Track small expenses too.","Matumizi ni malipo unayofanya. Matumizi yasiyobadilika sana ni kama kodi. Matumizi yanayobadilika ni kama chakula, usafiri au vocha. Fuatilia hata matumizi madogo."]  
+],example:["Income: TSh 250,000. Expenses: TSh 70,000 rent + 80,000 food + 30,000 transport + 20,000 other = TSh 200,000. Balance = TSh 50,000.","Mapato: TSh 250,000. Matumizi: kodi 70,000 + chakula 80,000 + usafiri 30,000 + mengine 20,000 = TSh 200,000. Salio = TSh 50,000."],exercise:["For seven days, write every amount you receive and spend. Add the totals.","Kwa siku saba, andika kila kiasi unachopokea na kutumia. Jumlisha jumla."],quiz:{q:["What is an expense?","Matumizi ni nini?"],opts:[["Money received","Fedha unazopokea"],["Money paid out","Fedha unazolipa"],["A savings goal","Lengo la akiba"]],a:1,why:["An expense is money you pay for goods, services or obligations.","Matumizi ni fedha unazolipa kwa bidhaa, huduma au wajibu."]}},  
+{title:["3. Creating a budget","3. Kutengeneza bajeti"],goal:["Create a realistic plan for income and spending.","Tengeneza mpango halisi wa mapato na matumizi."],sections:[  
+["What is a budget?","A budget is a plan for how you will use your money over a period, often a week or month. Start with income you can reasonably expect, list essential costs, then plan savings and flexible spending.","Bajeti ni mpango wa jinsi utakavyotumia fedha kwa kipindi fulani, mara nyingi wiki au mwezi. Anza na mapato unayotarajia kwa uhalisia, orodhesha gharama muhimu, kisha panga akiba na matumizi mengine."],  
+["Make it realistic","Use your actual spending records. Give priority to essentials and obligations. If planned expenses are higher than income, adjust the plan before spending.","Tumia rekodi zako halisi za matumizi. Tanguliza mahitaji na wajibu. Ikiwa matumizi yaliyopangwa yanazidi mapato, rekebisha mpango kabla ya kutumia."]  
+],example:["With TSh 300,000 income, you might plan TSh 180,000 for essentials, TSh 30,000 for savings, TSh 60,000 for transport/study and TSh 30,000 flexible spending. Adapt the amounts to your situation.","Kwa mapato ya TSh 300,000, unaweza kupanga TSh 180,000 kwa mahitaji, TSh 30,000 akiba, TSh 60,000 usafiri/masomo na TSh 30,000 matumizi mengine. Rekebisha kiasi kulingana na hali yako."],exercise:["Make a one-month budget using your own expected income. Check that planned spending does not exceed income.","Tengeneza bajeti ya mwezi mmoja kwa kutumia mapato yako unayotarajia. Hakikisha matumizi hayazidi mapato."],quiz:{q:["A useful budget should be based on…","Bajeti nzuri inapaswa kutegemea…"],opts:[["Your actual income and costs","Mapato na gharama zako halisi"],["Someone else's lifestyle","Maisha ya mtu mwingine"],["Only your wishes","Matamanio yako pekee"]],a:0,why:["A realistic budget reflects your own circumstances.","Bajeti halisi huakisi hali yako mwenyewe."]}},  
+{title:["4. Saving and emergency funds","4. Kuweka akiba na mfuko wa dharura"],goal:["Understand saving and how to build a small emergency reserve.","Elewa akiba na jinsi ya kujenga kiasi cha dharura."],sections:[  
+["Why save?","Saving means setting aside part of money for a future goal instead of spending it now. Goals may include school costs, equipment, rent or emergencies. Give each goal a target and time frame.","Kuweka akiba ni kutenga sehemu ya fedha kwa lengo la baadaye badala ya kuzitumia sasa. Malengo yanaweza kuwa gharama za masomo, vifaa, kodi au dharura. Weka kiasi na muda wa lengo."],  
+["Start small and consistently","Choose an amount you can maintain, even if it is small. Keep emergency savings accessible and separate from everyday spending where practical. An emergency fund is for unexpected necessary costs.","Anza na kiasi unachoweza kuendelea nacho, hata kama ni kidogo. Ikiwezekana, tenga akiba ya dharura na fedha za matumizi ya kila siku. Mfuko wa dharura ni kwa gharama muhimu zisizotarajiwa."]  
+],example:["Saving TSh 5,000 each week for 12 weeks gives TSh 60,000 before any fees or interest.","Kuweka TSh 5,000 kila wiki kwa wiki 12 kunatoa TSh 60,000 kabla ya ada au riba yoyote."],exercise:["Choose one savings goal. Write its target, deadline and a weekly amount you can realistically set aside.","Chagua lengo moja la akiba. Andika kiasi unacholenga, tarehe ya mwisho na kiasi cha kila wiki unachoweza kutenga."],quiz:{q:["What is an emergency fund for?","Mfuko wa dharura ni kwa ajili ya nini?"],opts:[["Unplanned necessary costs","Gharama muhimu zisizotarajiwa"],["Luxury shopping","Ununuzi wa anasa"],["Daily entertainment only","Burudani za kila siku pekee"]],a:0,why:["It helps meet unexpected essential costs without immediately relying on debt.","Husaidia kulipia gharama muhimu zisizotarajiwa bila kutegemea deni mara moja."]}},  
+{title:["5. Understanding debt","5. Kuelewa madeni"],goal:["Recognise borrowing costs and make careful borrowing decisions.","Tambua gharama za kukopa na fanya maamuzi makini."],sections:[  
+["Debt and interest","Debt is money you owe. A lender may charge interest and fees. Before borrowing, understand the total amount to repay, the due dates, penalties and what happens if you miss a payment.","Deni ni fedha unazodaiwa. Mkopeshaji anaweza kutoza riba na ada. Kabla ya kukopa, elewa jumla ya fedha utakazolipa, tarehe za malipo, adhabu na kinachotokea ukichelewa."],  
+["Borrow carefully","Borrow only when you understand the terms and have a realistic repayment plan. Compare regulated providers and avoid lenders who hide costs or pressure you. Do not borrow to invest in a promise of guaranteed profit.","Kopa tu pale unapoelewa masharti na una mpango halisi wa kulipa. Linganisha watoa huduma wanaosimamiwa na epuka wakopeshaji wanaoficha gharama au kukushinikiza. Usikope kuwekeza kwenye ahadi ya faida ya uhakika."]  
+],example:["If you borrow TSh 100,000, do not assume you will repay only TSh 100,000. Ask for the full repayment amount, including interest and all fees, in writing.","Ukikopa TSh 100,000, usidhani utarudisha TSh 100,000 pekee. Omba jumla ya marejesho, ikijumuisha riba na ada zote, kwa maandishi."],exercise:["Before accepting any loan, write down the amount received, total repayment, fees, due dates and late-payment consequences.","Kabla ya kukubali mkopo, andika kiasi unachopokea, jumla ya marejesho, ada, tarehe za malipo na madhara ya kuchelewa."],quiz:{q:["What should you check before taking a loan?","Unapaswa kuangalia nini kabla ya kuchukua mkopo?"],opts:[["Only the amount offered","Kiasi kinachotolewa pekee"],["Total repayment and terms","Jumla ya marejesho na masharti"],["Whether the lender promises wealth","Kama mkopeshaji anaahidi utajiri"]],a:1,why:["The full cost and repayment conditions determine whether a loan is manageable.","Gharama yote na masharti ya marejesho huonyesha kama mkopo unaweza kumudu."]}},  
+{title:["6. Introduction to investing","6. Utangulizi wa uwekezaji"],goal:["Understand basic investment ideas and the relationship between risk and return.","Elewa misingi ya uwekezaji na uhusiano wa hatari na faida."],sections:[  
+["Saving is not the same as investing","Saving usually focuses on keeping money available and relatively stable. Investing means putting money into an asset with the aim of possible future growth or income. Investments can lose value.","Akiba kwa kawaida hulenga kuhifadhi fedha zipatikane na ziwe tulivu. Uwekezaji ni kuweka fedha kwenye mali kwa lengo la ukuaji au mapato ya baadaye. Uwekezaji unaweza kupoteza thamani."],  
+["Risk, return and time","Higher potential returns often come with higher risk. Learn about the asset, fees, liquidity, time horizon and whether the provider is authorised. Diversification can reduce concentration risk but cannot remove all risk.","Faida inayoweza kuwa kubwa mara nyingi huambatana na hatari kubwa. Jifunze kuhusu mali, ada, urahisi wa kuuza, muda na kama mtoa huduma ameidhinishwa. Kugawa uwekezaji kunaweza kupunguza hatari ya kuweka kila kitu sehemu moja lakini hakuondoi hatari zote."]  
+],example:["A share represents ownership in a company. Its price can rise or fall, and dividends are not guaranteed. Never invest money needed for immediate essentials.","Hisa inawakilisha umiliki katika kampuni. Bei yake inaweza kupanda au kushuka, na gawio halijahakikishwa. Usiwekeze fedha unazohitaji kwa mahitaji ya karibu."],exercise:["Choose one investment type to research. Write how it works, possible risks, fees and how to verify the provider through an official regulator.","Chagua aina moja ya uwekezaji utafiti. Andika jinsi inavyofanya kazi, hatari, ada na jinsi ya kuthibitisha mtoa huduma kupitia mamlaka rasmi."],quiz:{q:["Which statement about investing is correct?","Kauli ipi kuhusu uwekezaji ni sahihi?"],opts:[["Returns are always guaranteed","Faida huhakikishwa kila wakati"],["Investments can rise or fall in value","Thamani ya uwekezaji inaweza kupanda au kushuka"],["Risk does not matter","Hatari haina umuhimu"]],a:1,why:["Investment values can change and losses are possible.","Thamani ya uwekezaji inaweza kubadilika na hasara inawezekana."]}},  
+{title:["7. Avoiding financial scams","7. Kuepuka utapeli wa kifedha"],goal:["Spot common warning signs and protect personal information.","Tambua dalili za utapeli na linda taarifa binafsi."],sections:[  
+["Warning signs","Be cautious of guaranteed high returns, pressure to act quickly, secret systems, unclear business models, requests to recruit friends, and demands for upfront fees to unlock a job or prize.","Kuwa mwangalifu na ahadi za faida kubwa ya uhakika, shinikizo la kuchukua hatua haraka, mifumo ya siri, biashara isiyoeleweka, kuombwa kuleta marafiki na ada ya awali ili kupata kazi au zawadi."],  
+["Protect yourself","Verify organisations through official channels. Do not share passwords, one-time codes or PINs. Do not send money because of a threatening message. Keep evidence and contact your bank or relevant authorities if you suspect fraud.","Thibitisha taasisi kupitia njia rasmi. Usishiriki nywila, misimbo ya mara moja au PIN. Usitume fedha kwa sababu ya ujumbe wa vitisho. Hifadhi ushahidi na wasiliana na benki au mamlaka husika ukishuku utapeli."]  
+],example:["A message says: “Pay TSh 20,000 today and receive TSh 500,000 tomorrow with no risk.” Treat the guaranteed return and urgent payment demand as major warning signs.","Ujumbe unasema: “Lipa TSh 20,000 leo upokee TSh 500,000 kesho bila hatari.” Ahadi ya faida ya uhakika na shinikizo la kulipa haraka ni dalili kubwa za hatari."],exercise:["Think of an opportunity you have seen. Verify the organisation, check whether fees are required, and look for independent official information before sharing data or money.","Fikiria fursa uliyoiona. Thibitisha taasisi, angalia kama ada zinahitajika na tafuta taarifa huru rasmi kabla ya kutoa taarifa au fedha."],quiz:{q:["Which is a major scam warning sign?","Ni dalili ipi kubwa ya utapeli?"],opts:[["Clear written terms","Masharti yaliyoandikwa wazi"],["Guaranteed huge returns with urgent payment","Faida kubwa ya uhakika pamoja na malipo ya haraka"],["Time to verify independently","Muda wa kuthibitisha kwa kujitegemea"]],a:1,why:["Guaranteed high returns and pressure to pay quickly are serious warning signs.","Ahadi ya faida kubwa ya uhakika na shinikizo la kulipa haraka ni dalili hatari."]}}  
+];  const finalQs = [
+{q:["What is a personal budget?","Bajeti binafsi ni nini?"],options:[["A plan for managing income and expenses","Mpango wa kusimamia mapato na matumizi"],["A type of bank account","Aina ya akaunti ya benki"],["A loan","Mkopo"],["A shopping list","Orodha ya manunuzi"]],correct:0},
+{q:["Why should you save money regularly?","Kwa nini unapaswa kuweka akiba mara kwa mara?"],options:[["To prepare for future needs","Kujiandaa kwa mahitaji ya baadaye"],["To spend everything immediately","Kutumia kila kitu mara moja"],["To avoid planning","Kuepuka mipango"],["To increase unnecessary debt","Kuongeza madeni yasiyo ya lazima"]],correct:0},
+{q:["What is an emergency fund?","Akiba ya dharura ni nini?"],options:[["Money reserved for unexpected expenses","Fedha zilizotengwa kwa matumizi yasiyotarajiwa"],["Money for entertainment only","Fedha za starehe pekee"],["A business loan","Mkopo wa biashara"],["Money spent every day","Fedha zinazotumika kila siku"]],correct:0},
+{q:["What is a responsible way to manage debt?","Njia sahihi ya kusimamia deni ni ipi?"],options:[["Borrow without considering repayment","Kukopa bila kufikiria marejesho"],["Understand the repayment terms and pay on time","Kuelewa masharti na kulipa kwa wakati"],["Ignore lenders","Kuwapuuza wakopeshaji"],["Borrow to impress friends","Kukopa ili kuwavutia marafiki"]],correct:1},
+{q:["What is entrepreneurship?","Ujasiriamali ni nini?"],options:[["Creating and managing a business","Kuanzisha na kusimamia biashara"],["Avoiding all work","Kuepuka kazi zote"],["Spending without a plan","Kutumia fedha bila mpango"],["Depending only on loans","Kutegemea mikopo pekee"]],correct:0},
+{q:["What does investing mean?","Uwekezaji unamaanisha nini?"],options:[["Putting money into assets with the aim of future returns","Kuweka fedha kwenye mali kwa lengo la kupata faida baadaye"],["Keeping money in your pocket","Kuweka fedha mfukoni"],["Spending all your income","Kutumia mapato yote"],["Borrowing without a plan","Kukopa bila mpango"]],correct:0},
+{q:["What is the Dar es Salaam Stock Exchange (DSE)?","Soko la Hisa la Dar es Salaam (DSE) ni nini?"],options:[["A marketplace for securities such as shares and bonds","Soko la dhamana kama hisa na hati fungani"],["A supermarket","Duka kubwa"],["A mobile network","Mtandao wa simu"],["A savings group only","Kikundi cha akiba pekee"]],correct:0},
+{q:["What is diversification in investing?","Mseto katika uwekezaji ni nini?"],options:[["Putting all money into one investment","Kuweka fedha zote kwenye uwekezaji mmoja"],["Spreading investments across different assets","Kusambaza uwekezaji kwenye mali mbalimbali"],["Avoiding research","Kuepuka kufanya utafiti"],["Investing only in trends","Kuwekeza kwenye mambo yanayovuma pekee"]],correct:1},
+{q:["What should you do when an investment promises guaranteed huge returns?","Ufanye nini uwekezaji unapohakikisha faida kubwa sana?"],options:[["Invest immediately","Wekeza mara moja"],["Borrow money to participate","Kukopa ili kushiriki"],["Investigate carefully and check for fraud","Chunguza kwa makini na hakiki uwezekano wa utapeli"],["Share your password","Shiriki nenosiri lako"]],correct:2},
+{q:["What is a responsible financial decision?","Uamuzi sahihi wa kifedha ni upi?"],options:[["Acting based on pressure","Kuamua kutokana na shinikizo"],["Researching options and understanding risks","Kuchunguza chaguo na kuelewa hatari"],["Following every online promise","Kufuata kila ahadi ya mtandaoni"],["Ignoring your financial goals","Kupuuza malengo yako ya kifedha"]],correct:1}
 ];
-const finalQs=[
-{q:["A budget helps you…","Bajeti hukusaidia…"],o:[["Plan how to use money","Kupanga matumizi ya fedha"],["Guarantee wealth","Kuhakikisha utajiri"],["Avoid recording spending","Kuepuka kurekodi matumizi"]],a:0},
-{q:["An emergency fund is for…","Mfuko wa dharura ni kwa…"],o:[["Unexpected essential costs","Gharama muhimu zisizotarajiwa"],["Daily luxury purchases","Ununuzi wa anasa kila siku"],["Guaranteed investment returns","Faida ya uwekezaji iliyohakikishwa"]],a:0},
-{q:["Before borrowing, check…","Kabla ya kukopa, angalia…"],o:[["Only the advertised amount","Kiasi kilichotangazwa pekee"],["Total repayment and conditions","Jumla ya marejesho na masharti"],["The lender's promises only","Ahadi za mkopeshaji pekee"]],a:1},
-{q:["Investments…","Uwekezaji…"],o:[["Cannot lose value","Hauwezi kupoteza thamani"],["Always pay dividends","Hulipa gawio kila wakati"],["Can involve risk and loss","Unaweza kuwa na hatari na hasara"]],a:2},
-{q:["A request for your PIN or one-time code should be…","Ombi la PIN au msimbo wa mara moja linapaswa…"],o:[["Shared quickly","Kutolewa haraka"],["Kept private","Kubaki siri"],["Posted publicly","Kuwekwa hadharani"]],a:1}
-];
-let current=0;let lang="en";let completed=JSON.parse(localStorage.getItem("pesanexaLearnDone")||"[]");
+
+let current=0;
+let lang="en";
+let completed=[];
+try{completed=JSON.parse(localStorage.getItem("pesanexaLearnDone")||"[]");if(!Array.isArray(completed))completed=[];}catch(e){completed=[];}
+let assessmentAnswers={};
 const $=id=>document.getElementById(id);
-function t(pair){return pair[lang==="sw"?1:0]}
-function renderList(){ $("lessonList").innerHTML=lessons.map((l,i)=>`<button class="lesson-tab ${i===current?"active":""}" data-i="${i}">${completed.includes(i)?"✓ ":""}${t(l.title)}<small>${t(l.goal)}</small></button>`).join("");document.querySelectorAll(".lesson-tab").forEach(b=>b.addEventListener("click",()=>{current=Number(b.dataset.i);renderLesson()}));}
-function updateProgress(){let n=completed.length;$("progressText").textContent=lang==="sw"?`${n} kati ya masomo 7 yamekamilika`:`${n} of 7 lessons completed`;$("progressFill").style.width=(n/7*100)+"%";}
-function renderLesson(){let l=lessons[current];renderList();let section=l.sections.map(s=>`<h4>${s[0]}</h4><p>${s[lang==="sw"?2:1]}</p>`).join("");let opts=l.quiz.opts.map((o,i)=>`<label><input type="radio" name="lessonQuiz" value="${i}"> ${o[lang==="sw"?1:0]}</label>`).join("");$("lessonContent").innerHTML=`<div class="meta">${lang==="sw"?"SOMO":"LESSON"} ${current+1} / 7</div><h3>${t(l.title)}</h3><p><strong>${lang==="sw"?"Lengo:":"Goal:"}</strong> ${t(l.goal)}</p>${section}<div class="example"><strong>${lang==="sw"?"Mfano wa Tanzania":"Tanzanian example"}:</strong><br>${t(l.example)}</div><div class="exercise"><strong>${lang==="sw"?"Zoezi":"Practice task"}:</strong><br>${t(l.exercise)}</div><h4>${lang==="sw"?"Jaribio fupi":"Quick knowledge check"}</h4><p>${t(l.quiz.q)}</p>${opts}<button class="btn" id="checkLesson" type="button">${lang==="sw"?"Angalia jibu":"Check answer"}</button><div id="lessonFeedback" class="feedback" aria-live="polite"></div><div style="margin-top:18px"><button class="btn secondary" id="completeLesson" type="button">${completed.includes(current)?(lang==="sw"?"Somo limekamilika ✓":"Lesson completed ✓"):(lang==="sw"?"Weka alama kuwa limekamilika":"Mark lesson complete")}</button> <button class="btn" id="nextLesson" type="button">${lang==="sw"?"Somo linalofuata":"Next lesson"} →</button></div>`;
-$("checkLesson").onclick=()=>{let selected=document.querySelector('input[name="lessonQuiz"]:checked');let f=$("lessonFeedback");if(!selected){f.textContent=lang==="sw"?"Chagua jibu kwanza.":"Choose an answer first.";f.className="feedback incorrect";return;}let good=Number(selected.value)===l.quiz.a;f.textContent=(good?(lang==="sw"?"Sahihi! ":"Correct! "):(lang==="sw"?"Bado si sahihi. ":"Not quite. "))+t(l.quiz.why);f.className="feedback "+(good?"correct":"incorrect");};
-$("completeLesson").onclick=()=>{if(!completed.includes(current)){completed.push(current);localStorage.setItem("pesanexaLearnDone",JSON.stringify(completed));}renderLesson();updateProgress();};
-$("nextLesson").onclick=()=>{if(current<6){current++;renderLesson();}else{$("finalAssessment").scrollIntoView({behavior:"smooth"});}};
+function t(pair){return pair[lang==="sw"?1:0];}
+
+function renderList(){
+$("lessonList").innerHTML=lessons.map((l,i)=><button class="lesson-tab ${i===current?"active":""}" data-i="${i}">${completed.includes(i)?"✓ ":""}${t(l.title)}<small>${t(l.goal)}</small></button>).join("");
+document.querySelectorAll(".lesson-tab").forEach(b=>b.addEventListener("click",()=>{current=Number(b.dataset.i);renderLesson();}));
 }
-function renderFinal(){ $("finalQuestions").innerHTML=finalQs.map((q,i)=>`<div class="quiz-question"><strong>${i+1}. ${t(q.q)}</strong>${q.o.map((o,j)=>`<label><input type="radio" name="final${i}" value="${j}"> ${t(o)}</label>`).join("")}</div>`).join("");}
-function setLanguage(){lang=$("language").value;document.documentElement.lang=lang;document.querySelectorAll("[data-en]").forEach(el=>{el.textContent=el.dataset[lang==="sw"?"sw":"en"];});renderLesson();renderFinal();updateProgress();$("finalResult").textContent="";}
-$("language").addEventListener("change",setLanguage);
-$("finalSubmit").onclick=()=>{if(completed.length<7){$("finalResult").textContent=lang==="sw"?"Kamilisha masomo yote saba kwanza.":"Please complete all seven lessons first."; $("finalResult").className="feedback incorrect";return;}let score=0,answered=true;finalQs.forEach((q,i)=>{let v=document.querySelector(`input[name="final${i}"]:checked`);if(!v)answered=false;else if(Number(v.value)===q.a)score++;});if(!answered){$("finalResult").textContent=lang==="sw"?"Jibu maswali yote kwanza.":"Please answer every question first.";$("finalResult").className="feedback incorrect";return;}let passed=score>=4;$("finalResult").textContent=passed?(lang==="sw"?`Hongera! Umepata ${score}/5. Umekamilisha kozi ya PESANEXA LEARN.`:`Congratulations! You scored ${score}/5 and completed PESANEXA LEARN.`):(lang==="sw"?`Umepata ${score}/5. Pitia masomo na ujaribu tena.`:`You scored ${score}/5. Review the lessons and try again.`);$("finalResult").className="feedback "+(passed?"correct":"incorrect");};
-$("calculate").onclick=()=>{let income=Number($("income").value)||0;let expenses=[...document.querySelectorAll(".expense")].reduce((s,e)=>s+(Number(e.value)||0),0);let balance=income-expenses;let fmt=n=>"TSh "+n.toLocaleString("en-US");$("budgetResult").textContent=(lang==="sw"?"Mapato: ":"Income: ")+fmt(income)+" | "+(lang==="sw"?"Matumizi: ":"Expenses: ")+fmt(expenses)+" | "+(lang==="sw"?"Salio: ":"Balance: ")+fmt(balance)+(balance<0?(lang==="sw"?" — Matumizi yamezidi mapato. Rekebisha bajeti.":" — Spending is higher than income. Adjust your budget."):"");};
-renderLesson();renderFinal();updateProgress();
-</script>
-</body>
-</html>
+function updateProgress(){
+const n=completed.length;
+$("progressText").textContent=lang==="sw"?${n} kati ya masomo 7 yamekamilika:${n} of 7 lessons completed;
+$("progressFill").style.width=(n/7100)+"%";
+}
+function renderDashboard(){
+const area=$("learnerDashboard");
+if(!area)return;
+const n=completed.length;
+const passed=localStorage.getItem("pesanexaLearnAssessmentPassed")==="true";
+const score=localStorage.getItem("pesanexaLearnAssessmentScore");
+const percent=Math.round(n/lessons.length100);
+const sw=lang==="sw";
+const achievements=[
+[n>=1,sw?"Hatua ya kwanza":"First Step"],
+[n>=4,sw?"Nusu ya safari":"Halfway There"],
+[n===7,sw?"Kozi imekamilika":"Course Completed"],
+[passed,sw?"Tathmini imefaulu":"Assessment Passed"]
+];
+const doneNames=completed.map(i=>lessons[i]?t(lessons[i].title):"").filter(Boolean);
+area.innerHTML=`
+
+ <h3>${sw?"Dashibodi ya Mwanafunzi":"Learner Dashboard"}</h3>  
+ <p class="sub">${sw?"Fuatilia maendeleo yako ya kujifunza hapa.":"Track your learning progress here."}</p>  
+ <div class="dashboard-grid">  
+  <div class="stat"><span class="meta">${sw?"Maendeleo":"Progress"}</span><strong>${percent}%</strong></div>  
+  <div class="stat"><span class="meta">${sw?"Masomo yaliyokamilika":"Lessons completed"}</span><strong>${n}/7</strong></div>  
+  <div class="stat"><span class="meta">${sw?"Tathmini ya mwisho":"Final assessment"}</span><strong style="font-size:1.05rem">${passed?(sw?"Umefaulu":"Passed"):(sw?"Haijafaulu":"Not passed")}</strong><span class="meta">${score!==null?(sw?"Alama: ":"Score: ")+score+"/10":(sw?"Bado haijafanywa":"Not attempted")}</span></div>  
+ </div>  
+ <div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div>  
+ <h4>${sw?"Mafanikio":"Achievements"}</h4>  
+ <div class="achievement-list">${achievements.map(a=>`<span class="achievement ${a[0]?"earned":""}">${a[0]?"✓ ":"○ "}${a[1]}</span>`).join("")}</div>  
+ <h4>${sw?"Masomo uliyokamilisha":"Completed lessons"}</h4>  
+ <p class="meta">${doneNames.length?doneNames.join(" • "):(sw?"Bado hakuna somo lililokamilika.":"No lessons completed yet.")}</p>  
+ <button class="btn" type="button" id="dashboardContinue">${sw?"Endelea kujifunza":"Continue learning"}</button>  
+ <button class="btn secondary" type="button" id="dashboardReview">${sw?"Rudia somo la kwanza":"Review lessons"}</button>`;  
+ $("dashboardContinue").onclick=()=>{  
+  let next=lessons.findIndex((l,i)=>!completed.includes(i));  
+  current=next===-1?0:next;  
+  renderLesson();  
+  $("lessonContent").scrollIntoView({behavior:"smooth",block:"start"});  
+ };  
+ $("dashboardReview").onclick=()=>{current=0;renderLesson();$("lessonContent").scrollIntoView({behavior:"smooth",block:"start"});};  
+}  
+function renderLesson(){  
+ let l=lessons[current];  
+ renderList();  
+ let section=l.sections.map(s=>`<h4>${s[0]}</h4><p>${s[lang==="sw"?2:1]}</p>`).join("");  
+ let opts=l.quiz.opts.map((o,i)=>`<label><input type="radio" name="lessonQuiz" value="${i}"> ${o[lang==="sw"?1:0]}</label>`).join("");  
+ $("lessonContent").innerHTML=`<div class="meta">${lang==="sw"?"SOMO":"LESSON"} ${current+1} / 7</div><h3>${t(l.title)}</h3><p><strong>${lang==="sw"?"Lengo:":"Goal:"}</strong> ${t(l.goal)}</p>${section}<div class="example"><strong>${lang==="sw"?"Mfano wa Tanzania":"Tanzanian example"}:</strong><br>${t(l.example)}</div><div class="exercise"><strong>${lang==="sw"?"Zoezi":"Practice task"}:</strong><br>${t(l.exercise)}</div><h4>${lang==="sw"?"Jaribio fupi":"Quick knowledge check"}</h4><p>${t(l.quiz.q)}</p>${opts}<button class="btn" id="checkLesson" type="button">${lang==="sw"?"Angalia jibu":"Check answer"}</button><div id="lessonFeedback" class="feedback" aria-live="polite"></div><div style="margin-top:18px"><button class="btn secondary" id="completeLesson" type="button">${completed.includes(current)?(lang==="sw"?"Somo limekamilika ✓":"Lesson completed ✓"):(lang==="sw"?"Weka alama kuwa limekamilika":"Mark lesson complete")}</button> <button class="btn" id="nextLesson" type="button">${lang==="sw"?"Somo linalofuata":"Next lesson"} →</button></div>`;  
+ $("checkLesson").onclick=()=>{  
+  let selected=document.querySelector('input[name="lessonQuiz"]:checked');  
+  let f=$("lessonFeedback");  
+  if(!selected){f.textContent=lang==="sw"?"Chagua jibu kwanza.":"Choose an answer first.";f.className="feedback incorrect";return;}  
+  let good=Number(selected.value)===l.quiz.a;  
+  f.textContent=(good?(lang==="sw"?"Sahihi! ":"Correct! "):(lang==="sw"?"Bado si sahihi. ":"Not quite. "))+t(l.quiz.why);  
+  f.className="feedback "+(good?"correct":"incorrect");  
+ };  
+ $("completeLesson").onclick=()=>{  
+  if(!completed.includes(current)){completed.push(current);localStorage.setItem("pesanexaLearnDone",JSON.stringify(completed));}  
+  renderLesson();updateProgress();renderDashboard();  
+ };  
+ $("nextLesson").onclick=()=>{  
+  if(current<6){current++;renderLesson();}  
+  else{$("finalAssessment").scrollIntoView({behavior:"smooth"});}  
+ };  
+}  
+function renderFinal(){  
+ const area=$("finalQuiz");  
+ if(!area)return;  
+ const sw=lang==="sw";  
+ area.innerHTML=`  
+ <p>${sw?"Jibu maswali yote 10. Alama ya kufaulu ni 8/10.":"Answer all 10 questions. You need 8/10 to pass."}</p>  
+ <div id="finalQuestions"></div>  
+ <button class="btn" id="finalSubmit" type="button">${sw?"Wasilisha Majibu":"Submit Answers"}</button>  
+ <div id="finalResult" class="feedback" aria-live="polite"></div>`;  
+ const questions=$("finalQuestions");  
+ finalQs.forEach((question,index)=>{  
+  const card=document.createElement("div");  
+  card.className="question-card";  
+  const heading=document.createElement("h4");  
+  heading.textContent=`${index+1}. ${t(question.q)}`;  
+  card.appendChild(heading);  
+  question.options.forEach((option,optionIndex)=>{  
+   const label=document.createElement("label");  
+   const radio=document.createElement("input");  
+   radio.type="radio";  
+   radio.name=`question-${index}`;  
+   radio.value=optionIndex;  
+   radio.checked=assessmentAnswers[index]===optionIndex;  
+   radio.addEventListener("change",()=>{assessmentAnswers[index]=optionIndex;});  
+   label.appendChild(radio);  
+   label.appendChild(document.createTextNode(" "+t(option)));  
+   card.appendChild(label);  
+  });  
+  questions.appendChild(card);  
+ });  
+ $("finalSubmit").addEventListener("click",submitFinalAssessment);  
+}  
+function submitFinalAssessment(){  
+ const result=$("finalResult");  
+ if(completed.length<7){  
+  result.textContent=lang==="sw"?"Kamilisha masomo yote saba kwanza.":"Please complete all seven lessons first.";  
+  result.className="feedback incorrect";  
+  return;  
+ }  
+ if(Object.keys(assessmentAnswers).length!==finalQs.length){  
+  result.textContent=lang==="sw"?"Tafadhali jibu maswali yote 10.":"Please answer all 10 questions.";  
+  result.className="feedback incorrect";  
+  return;  
+ }  
+ let score=0;  
+ finalQs.forEach((question,index)=>{if(assessmentAnswers[index]===question.correct)score++;});  
+ const passed=score>=8;  
+ localStorage.setItem("pesanexaLearnAssessmentPassed",passed?"true":"false");  
+ localStorage.setItem("pesanexaLearnAssessmentScore",String(score));  
+ result.textContent=passed  
+  ?(lang==="sw"?`Hongera! Umepata ${score}/10. Umefaulu!`:`Congratulations! You scored ${score}/10. You passed!`)  
+  :(lang==="sw"?`Umepata ${score}/10. Endelea kujifunza na ujaribu tena.`:`You scored ${score}/10. Keep learning and try again.`);  
+ result.className="feedback "+(passed?"correct":"incorrect");  
+ renderDashboard();  
+}  
+function setLanguage(){  
+ lang=$("language").value;  
+ document.documentElement.lang=lang;  
+ document.querySelectorAll("[data-en]").forEach(el=>{el.textContent=el.dataset[lang==="sw"?"sw":"en"];});  
+ renderLesson();  
+ renderFinal();  
+ updateProgress();  
+ renderDashboard();  
+}  
+$("language").addEventListener("change",setLanguage);  
+$("calculate").onclick=()=>{  
+ let income=Number($("income").value)||0;  
+ let expenses=[...document.querySelectorAll(".expense")].reduce((s,e)=>s+(Number(e.value)||0),0);  
+ let balance=income-expenses;  
+ let fmt=n=>"TSh "+n.toLocaleString("en-US");  
+ $("budgetResult").textContent=(lang==="sw"?"Mapato: ":"Income: ")+fmt(income)+" | "+(lang==="sw"?"Matumizi: ":"Expenses: ")+fmt(expenses)+" | "+(lang==="sw"?"Salio: ":"Balance: ")+fmt(balance)+(balance<0?(lang==="sw"?" — Matumizi yamezidi mapato. Rekebisha bajeti.":" — Spending is higher than income. Adjust your budget."):"");  
+};  
+renderLesson();  
+renderFinal();  
+updateProgress();  
+renderDashboard();  
+</script>  
+</body>  
+</html>  
+So I add this below 
